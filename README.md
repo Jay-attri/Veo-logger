@@ -1,18 +1,16 @@
 # Veo Scooter Budget & Route Logger
+A Java command-line tool to log daily Veo scooter trips, calculate total transit spending, and rank your most frequent campus routes.
 
-## Project Goal
-A tool to quickly track Veo scooter micro-transactions, calculate total transit spending, and analyze the most frequent campus routes.
+## The Problem
+Riding Veo scooters around campus is convenient for getting between dorms and classes, but standard rates add up quickly. Manually combing through bank statements to track micro-transactions or figure out which campus routes drain your transit budget is very hard to do.
+
+## How It Works
+The program runs from the terminal and accepts command-line arguments log, total, routes. When you log a trip, it automatically grabs the current date and appends the entry to a local CSV file. When you request stats, it reads the CSV using Java File I/O to sum your spending or count route frequencies.
+
+![System Diagram](docs/system_diagram.png)
 
 ## Tech Stack
-- Bash
-- Standard Unix text processing tools (awk, grep, sort, uniq)
+- **Language:** Java (JDK 17+)
+- **Libraries:** Standard Java Library like  java.io, java.time.LocalDate, java.util.HashMap
+- **Data Storage:** Local CSV file
 
-## MVP Scope (Do)
-- Command to append a new trip entry to a local CSV file.
-- Command to calculate and print all-time total spending.
-- Command to output a ranked list of the most frequently taken routes.
-
-## Future Plans
-- Filter spending by specific timeframes.
-- Calculate average cost-per-ride.
-- Track ride duration to calculate transit efficiency.
