@@ -1,17 +1,24 @@
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.time.LocalDate;
+
 public class VeoLogger {
     private static final String DATA_FILE = "data/veo_logs.csv";
 
     public static void main(String[] args) {
         if (args.length == 0) {
-            printUsage();
+            printUsage(); 
             return;
         }
 
         String command = args[0];
-
+        
+        // Catching the commands the user might type out and running them
         switch (command) {
             case "log":
-                System.out.println("[TODO] Logging a new trip...");
+                logTrip(args);
                 break;
             case "total":
                 System.out.println("[TODO] Calculating total spending...");
@@ -24,7 +31,79 @@ public class VeoLogger {
                 printUsage();
         }
     }
+    
+    // Implementation for Logging Trips
+    private static void logTrip(String[] args) {
+        if (args.length < 3) {
+            System.out.println("Error: Missing arguments for log.");
+            System.out.println("Usage: java -cp src VeoLogger log <cost> \"<route>\"");
+            return;
+        }
 
+        double cost;
+        try {
+            cost = Double.parseDouble(args[1]);
+            if (cost < 0 || Double.isNaN(cost) || Double.isInfinite(cost)) {
+                System.out.println("Error: Cost must be a valid positive number.");
+                return;
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Cost must be a valid number (e.g., 3.50).");
+            return;
+        }
+
+        // Combines arguments in case the user forgot quotes around the route
+        String route = "";
+        for (int i = 2; i < args.length; i++) {
+            route += args[i];
+            if (i < args.length - 1) {
+                route += " ";
+            }
+        }
+        
+        // Replace commas so route names don't break CSV column parsing later
+        route = route.replace(",", " ").trim();
+        
+        if (route.isEmpty()) {
+            System.out.println("Error: Route cannot be blank.");
+            return;
+        }
+
+        // Checks if the input is in "<Start> to <End>" format 
+        int toIndex = route.toLowerCase().indexOf(" to ");
+        if (toIndex == -1) {
+            System.out.println("Error: Route must follow the format \"<Start> to <End>\" (e.g., \"WALC to Corec\").");
+            return;
+        }
+
+        String start = route.substring(0, toIndex).trim().toUpperCase();
+        String end = route.substring(toIndex + 4).trim().toUpperCase();
+
+        if (start.isEmpty() || end.isEmpty()) {
+            System.out.println("Error: Both a start and end location are required (e.g., \"WALC to Corec\").");
+            return;
+        }
+
+        route = start + " to " + end;
+        
+        
+        String date = LocalDate.now().toString();
+        File file = new File(DATA_FILE);
+
+        // Ensure the data/ directory exists on a fresh clone before writing
+        if (file.getParentFile() != null) {
+            file.getParentFile().mkdirs();
+        }
+
+        try (PrintWriter out = new PrintWriter(new FileWriter(file, true))) {
+            out.printf("%s,%.2f,%s%n", date, cost, route);
+            System.out.printf("Logged trip: %s | $%.2f | %s%n", date, cost, route);
+        } catch (IOException e) {
+            System.out.println("Error writing to " + DATA_FILE + ": " + e.getMessage());
+        }
+    }
+    
+    // Usage guide for the program
     private static void printUsage() {
         System.out.println("Usage:");
         System.out.println("  java -cp src VeoLogger log <cost> \"<route>\"   Log a new Veo trip");
