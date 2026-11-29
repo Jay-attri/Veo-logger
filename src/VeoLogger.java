@@ -1,4 +1,6 @@
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -21,7 +23,7 @@ public class VeoLogger {
                 logTrip(args);
                 break;
             case "total":
-                System.out.println("[TODO] Calculating total spending...");
+                showTotal();
                 break;
             case "routes":
                 System.out.println("[TODO] Analyzing frequent routes...");
@@ -101,6 +103,46 @@ public class VeoLogger {
         } catch (IOException e) {
             System.out.println("Error writing to " + DATA_FILE + ": " + e.getMessage());
         }
+    }
+    
+    
+    // implementation to count the total amount that the user has spent on Veo Trips
+    private static void showTotal() {
+        File file = new File(DATA_FILE);
+        if (!file.exists()) {
+            System.out.println("No trips logged yet. Total spent: $0.00");
+            return;
+        }
+
+        double total = 0.0;
+        int tripCount = 0;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                if (line.isEmpty()) {
+                    continue;
+                }
+
+                String[] parts = line.split(",");
+                if (parts.length < 3) {
+                    continue;
+                }
+
+                try {
+                    total += Double.parseDouble(parts[1]);
+                    tripCount++;
+                } catch (NumberFormatException e) {
+                    // Skips the corrupted lines
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading " + DATA_FILE + ": " + e.getMessage());
+            return;
+        }
+
+        System.out.printf("Total spent: $%.2f across %d trip(s)%n", total, tripCount);
     }
     
     // Usage guide for the program
