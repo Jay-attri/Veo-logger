@@ -9,6 +9,9 @@ The program runs from the terminal and accepts command-line arguments log, total
 
 ![System Diagram](docs/system_diagram.png)
 
+## Video Walkthrough
+[Watch the Video Walkthrough on YouTube](https://www.youtube.com/watch?v=Q_eSpwt-zc4)
+
 ## Tech Stack
 - **Language:** Java
 - **Libraries:** Standard Java Library like  java.io, java.time.LocalDate, java.util.HashMap
