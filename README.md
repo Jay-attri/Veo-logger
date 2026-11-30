@@ -97,6 +97,17 @@ Most Frequent Routes:
 1. WALC to COREC (2 trips)
 2. DORM to LAWSON (1 trip)
 ```
+### 4. View Your Full CSV File
+All logged trips are stored locally in `data/veo_logs.csv`. To print the entire CSV file directly in your terminal from the root `Veo-logger` directory:
+
+* **macOS / Linux / Windows PowerShell:**
+  ```bash
+  cat data/veo_logs.csv
+  ```
+* **Windows Command Prompt:**
+  ```cmd
+  type data\veo_logs.csv
+  ```
 
 ## Input Specifications & Rules
 To avoid errors and keep your route stats accurate, follow these guidelines:
