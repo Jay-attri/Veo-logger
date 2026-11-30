@@ -8,6 +8,18 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Project Veo-Logger
+ *
+ * This program contains implementation for veo-logging in a terminal
+ * where the user can log in veo trips and get a total and frequency in route usage.
+ * the program gives instructions on how to run it, and gives output depending on 
+ * what command the user types in 
+ *
+ * @author Jayesh Attri
+ * @version Nov 29, 2026
+ */
+
 public class VeoLogger {
     private static final String DATA_FILE = "data/veo_logs.csv";
 
@@ -79,7 +91,8 @@ public class VeoLogger {
             System.out.println("Error: Route must follow the format \"<Start> to <End>\" (e.g., \"WALC to Corec\").");
             return;
         }
-
+            
+        // take in only the start and end of the route
         String start = route.substring(0, toIndex).trim().toUpperCase();
         String end = route.substring(toIndex + 4).trim().toUpperCase();
 
@@ -90,7 +103,7 @@ public class VeoLogger {
 
         route = start + " to " + end;
         
-        
+        // sets the data of what time the user types in the log
         String date = LocalDate.now().toString();
         File file = new File(DATA_FILE);
 
@@ -118,7 +131,8 @@ public class VeoLogger {
 
         double total = 0.0;
         int tripCount = 0;
-
+        
+        // Reads through the CSV file 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
             while ((line = reader.readLine()) != null) {
@@ -126,7 +140,8 @@ public class VeoLogger {
                 if (line.isEmpty()) {
                     continue;
                 }
-
+                
+                // Split by comma so it is easier to access the cost column
                 String[] parts = line.split(",");
                 if (parts.length < 3) {
                     continue;
@@ -154,7 +169,8 @@ public class VeoLogger {
             System.out.println("No trips logged yet.");
             return;
         }
-
+        
+        // String is the route and Integer is the number of times that route has been used
         HashMap<String, Integer> routeCounts = new HashMap<>();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
@@ -212,3 +228,4 @@ public class VeoLogger {
         System.out.println("  java -cp src VeoLogger routes                 Show most frequent routes");
     }
 }
+
