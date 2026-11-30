@@ -10,7 +10,7 @@ The program runs from the terminal and accepts command-line arguments log, total
 ![System Diagram](docs/system_diagram.png)
 
 ## Tech Stack
-- **Language:** Java (JDK 17+)
+- **Language:** Java
 - **Libraries:** Standard Java Library like  java.io, java.time.LocalDate, java.util.HashMap
 - **Data Storage:** Local CSV file
 
