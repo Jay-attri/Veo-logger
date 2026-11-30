@@ -5,6 +5,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public class VeoLogger {
     private static final String DATA_FILE = "data/veo_logs.csv";
@@ -26,7 +28,7 @@ public class VeoLogger {
                 showTotal();
                 break;
             case "routes":
-                System.out.println("[TODO] Analyzing frequent routes...");
+                showRoutes();
                 break;
             default:
                 System.out.println("Error: Invalid command '" + command + "'.");
@@ -143,6 +145,63 @@ public class VeoLogger {
         }
 
         System.out.printf("Total spent: $%.2f across %d trip(s)%n", total, tripCount);
+    }
+    
+    // implementation for frequent routes 
+    private static void showRoutes() {
+        File file = new File(DATA_FILE);
+        if (!file.exists()) {
+            System.out.println("No trips logged yet.");
+            return;
+        }
+
+        HashMap<String, Integer> routeCounts = new HashMap<>();
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                if (line.isEmpty()) {
+                    continue;
+                }
+
+                String[] parts = line.split(",");
+                if (parts.length < 3) {
+                    continue;
+                }
+
+                String route = parts[2].trim();
+                if (!route.isEmpty()) {
+                    int currentCount = routeCounts.getOrDefault(route, 0);
+                    routeCounts.put(route, currentCount + 1);
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading " + DATA_FILE + ": " + e.getMessage());
+            return;
+        }
+
+        if (routeCounts.isEmpty()) {
+            System.out.println("No routes logged yet.");
+            return;
+        }
+
+        // Put all unique route names in a list and sort them by count (highest first)
+        ArrayList<String> sortedRoutes = new ArrayList<>(routeCounts.keySet());
+        sortedRoutes.sort((a, b) -> routeCounts.get(b) - routeCounts.get(a));
+
+        System.out.println("Most Frequent Routes:");
+        for (int i = 0; i < sortedRoutes.size(); i++) {
+            String route = sortedRoutes.get(i);
+            int count = routeCounts.get(route);
+            String label;
+            if (count == 1) {
+                label = "trip";
+            } else {
+                label = "trips";
+            }
+            System.out.printf("%d. %s (%d %s)%n", i + 1, route, count, label);
+        }
     }
     
     // Usage guide for the program
