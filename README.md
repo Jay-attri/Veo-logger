@@ -26,7 +26,7 @@ If either command returns an error, download and install the latest JDK from [Ad
 
 ### 2. Download the Project
 ```bash
-git clone [https://github.com/Jay-attri/Veo-logger.git](https://github.com/Jay-attri/Veo-logger.git)
+git clone https://github.com/Jay-attri/Veo-logger.git
 cd Veo-logger
 ```
 ### 3. Compile the Program
